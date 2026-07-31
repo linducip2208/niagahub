@@ -37,6 +37,8 @@ class ChannelTableSeeder extends Seeder
                 'root_category_id' => 1,
                 'default_locale_id' => 1,
                 'base_currency_id' => 1,
+                'logo' => 'logo.png',
+                'favicon' => 'logo.png',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
