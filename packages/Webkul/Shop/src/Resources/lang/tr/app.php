@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 return [
     'customers' => [
@@ -624,7 +624,7 @@ return [
                 'customer-service' => 'Müşteri Hizmetleri',
                 'email' => 'E-posta',
                 'footer-content' => 'Alt Bilgi İçeriği',
-                'footer-text' => '© Telif Hakkı 2010 - :current_year, Webkul Software. Tüm hakları saklıdır.',
+                'footer-text' => '© :current_year Pandusolusi — Whitelabel.co.id',
                 'locale' => 'Dil',
                 'newsletter-text' => 'Bültenimize abone olun, fırsatları kaçırmayın!',
                 'order-return' => 'Sipariş ve İade',
