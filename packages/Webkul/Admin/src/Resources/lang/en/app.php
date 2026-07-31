@@ -4903,6 +4903,47 @@ return [
                             'title' => 'Type',
                         ],
                     ],
+
+                    'jne' => [
+                        'page-title'   => 'JNE',
+                        'title-info'   => 'Configure JNE (Jalur Nugraha Ekakurir) shipping for Indonesian deliveries.',
+                        'title'        => 'Title',
+                        'description'  => 'Description',
+                        'reg-rate'     => 'REG Rate (2-3 hari)',
+                        'yes-rate'     => 'YES Rate (1 hari)',
+                        'oke-rate'     => 'OKE Rate (3-7 hari)',
+                        'status'       => 'Status',
+                    ],
+
+                    'jnt' => [
+                        'page-title'   => 'J&T Express',
+                        'title-info'   => 'Configure J&T Express shipping for Indonesian deliveries.',
+                        'title'        => 'Title',
+                        'description'  => 'Description',
+                        'reg-rate'     => 'Regular Rate (2-3 hari)',
+                        'eco-rate'     => 'ECO Rate (3-5 hari)',
+                        'status'       => 'Status',
+                    ],
+
+                    'sicepat' => [
+                        'page-title'   => 'SiCepat',
+                        'title-info'   => 'Configure SiCepat Express shipping for Indonesian deliveries.',
+                        'title'        => 'Title',
+                        'description'  => 'Description',
+                        'reg-rate'     => 'REG Rate (1-2 hari)',
+                        'best-rate'    => 'BEST Rate (1 hari)',
+                        'status'       => 'Status',
+                    ],
+
+                    'anteraja' => [
+                        'page-title'   => 'AnterAja',
+                        'title-info'   => 'Configure AnterAja shipping for Indonesian deliveries.',
+                        'title'        => 'Title',
+                        'description'  => 'Description',
+                        'reg-rate'     => 'Regular Rate (2-3 hari)',
+                        'nd-rate'      => 'Next Day Rate (1 hari)',
+                        'status'       => 'Status',
+                    ],
                 ],
 
                 'payment-methods' => [

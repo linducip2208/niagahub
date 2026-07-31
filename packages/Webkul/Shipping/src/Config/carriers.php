@@ -19,4 +19,45 @@ return [
         'default_rate' => '0',
         'class' => 'Webkul\Shipping\Carriers\Free',
     ],
+
+    'jne' => [
+        'code'        => 'jne',
+        'title'       => 'JNE',
+        'description' => 'JNE (Jalur Nugraha Ekakurir)',
+        'active'      => true,
+        'reg_rate'    => '15000',
+        'yes_rate'    => '35000',
+        'oke_rate'    => '10000',
+        'class'       => 'Webkul\Shipping\Carriers\Jne',
+    ],
+
+    'jnt' => [
+        'code'        => 'jnt',
+        'title'       => 'J&T Express',
+        'description' => 'J&T Express',
+        'active'      => true,
+        'reg_rate'    => '15000',
+        'eco_rate'    => '9000',
+        'class'       => 'Webkul\Shipping\Carriers\Jnt',
+    ],
+
+    'sicepat' => [
+        'code'        => 'sicepat',
+        'title'       => 'SiCepat',
+        'description' => 'SiCepat Express',
+        'active'      => true,
+        'reg_rate'    => '16000',
+        'best_rate'   => '38000',
+        'class'       => 'Webkul\Shipping\Carriers\SiCepat',
+    ],
+
+    'anteraja' => [
+        'code'        => 'anteraja',
+        'title'       => 'AnterAja',
+        'description' => 'AnterAja',
+        'active'      => true,
+        'reg_rate'    => '14000',
+        'nd_rate'     => '30000',
+        'class'       => 'Webkul\Shipping\Carriers\AnterAja',
+    ],
 ];
