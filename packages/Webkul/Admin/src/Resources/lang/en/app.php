@@ -4944,6 +4944,30 @@ return [
                         'nd-rate'      => 'Next Day Rate (1 hari)',
                         'status'       => 'Status',
                     ],
+
+                    'biteship' => [
+                        'page-title'     => 'Biteship',
+                        'title-info'     => 'Multi-courier real-time rates via Biteship API (JNE, J&T, SiCepat, AnterAja, GoSend, GrabExpress)',
+                        'title'          => 'Title',
+                        'description'    => 'Description',
+                        'api-key'        => 'API Key',
+                        'origin-area-id' => 'Origin Area ID',
+                        'couriers'       => 'Couriers (e.g. jne,sicepat,jnt)',
+                        'fallback-rate'  => 'Fallback Rate (if API fails)',
+                        'status'         => 'Status',
+                    ],
+
+                    'kiriminaja' => [
+                        'page-title'      => 'KiriminAja',
+                        'title-info'      => 'Multi-courier real-time rates via KiriminAja API (JNE, J&T, SiCepat, AnterAja, POS)',
+                        'title'           => 'Title',
+                        'description'     => 'Description',
+                        'api-key'         => 'API Key',
+                        'origin-address'  => 'Origin Address',
+                        'couriers'        => 'Couriers (e.g. jne,jnt,sicepat)',
+                        'fallback-rate'   => 'Fallback Rate (if API fails)',
+                        'status'          => 'Status',
+                    ],
                 ],
 
                 'payment-methods' => [

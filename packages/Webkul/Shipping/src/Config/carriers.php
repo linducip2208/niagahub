@@ -60,4 +60,28 @@ return [
         'nd_rate'     => '30000',
         'class'       => 'Webkul\Shipping\Carriers\AnterAja',
     ],
+
+    'biteship' => [
+        'code'           => 'biteship',
+        'title'          => 'Biteship',
+        'description'    => 'Multi-courier via Biteship API (JNE, J&T, SiCepat, AnterAja, GoSend, GrabExpress)',
+        'active'         => false,
+        'api_key'        => '',
+        'origin_area_id' => '',
+        'couriers'       => 'jne,sicepat,jnt,anteraja',
+        'fallback_rate'  => '15000',
+        'class'          => 'Webkul\Shipping\Carriers\Biteship',
+    ],
+
+    'kiriminaja' => [
+        'code'           => 'kiriminaja',
+        'title'          => 'KiriminAja',
+        'description'    => 'Multi-courier via KiriminAja API (JNE, J&T, SiCepat, AnterAja, POS)',
+        'active'         => false,
+        'api_key'        => '',
+        'origin_address' => '',
+        'couriers'       => 'jne,jnt,sicepat',
+        'fallback_rate'  => '13000',
+        'class'          => 'Webkul\Shipping\Carriers\KiriminAja',
+    ],
 ];
