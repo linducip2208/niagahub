@@ -2151,6 +2151,7 @@ return [
     ], [
         'key'  => 'sales.payment_methods.tripay',
         'name' => 'admin::app.configuration.index.sales.payment-methods.tripay.page-title',
+        'info' => 'admin::app.configuration.index.sales.payment-methods.tripay.title-info',
         'sort' => 13,
         'fields' => [
             ['name' => 'active', 'title' => 'admin::app.configuration.index.sales.payment-methods.status', 'type' => 'boolean', 'channel_based' => true],
@@ -2164,6 +2165,7 @@ return [
     ], [
         'key'  => 'sales.payment_methods.ipaymu',
         'name' => 'admin::app.configuration.index.sales.payment-methods.ipaymu.page-title',
+        'info' => 'admin::app.configuration.index.sales.payment-methods.ipaymu.title-info',
         'sort' => 14,
         'fields' => [
             ['name' => 'active', 'title' => 'Status', 'type' => 'boolean', 'channel_based' => true],
@@ -2176,6 +2178,7 @@ return [
     ], [
         'key'  => 'sales.payment_methods.oyindonesia',
         'name' => 'OY! Indonesia',
+        'info' => 'OY! Indonesia payment gateway with disbursement',
         'sort' => 15,
         'fields' => [
             ['name' => 'active', 'title' => 'Status', 'type' => 'boolean', 'channel_based' => true],
@@ -2188,6 +2191,7 @@ return [
     ], [
         'key'  => 'sales.payment_methods.flip',
         'name' => 'Flip',
+        'info' => 'Flip — transfer bank tanpa biaya admin',
         'sort' => 16,
         'fields' => [
             ['name' => 'active', 'title' => 'Status', 'type' => 'boolean', 'channel_based' => true],
@@ -2199,6 +2203,7 @@ return [
     ], [
         'key'  => 'sales.payment_methods.qris_manual',
         'name' => 'QRIS Manual',
+        'info' => 'Upload bukti transfer QRIS',
         'sort' => 17,
         'fields' => [
             ['name' => 'active', 'title' => 'Status', 'type' => 'boolean', 'channel_based' => true],
@@ -2211,6 +2216,7 @@ return [
     ], [
         'key'  => 'sales.payment_methods.bca_transfer',
         'name' => 'Transfer BCA',
+        'info' => 'Transfer bank BCA — upload bukti',
         'sort' => 18,
         'fields' => [
             ['name' => 'active', 'title' => 'Status', 'type' => 'boolean', 'channel_based' => true],
@@ -2223,6 +2229,7 @@ return [
     ], [
         'key'  => 'sales.payment_methods.bri_transfer',
         'name' => 'Transfer BRI',
+        'info' => 'Transfer bank BRI — upload bukti',
         'sort' => 19,
         'fields' => [
             ['name' => 'active', 'title' => 'Status', 'type' => 'boolean', 'channel_based' => true],
@@ -2235,6 +2242,7 @@ return [
     ], [
         'key'  => 'sales.payment_methods.bni_transfer',
         'name' => 'Transfer BNI',
+        'info' => 'Transfer bank BNI — upload bukti',
         'sort' => 20,
         'fields' => [
             ['name' => 'active', 'title' => 'Status', 'type' => 'boolean', 'channel_based' => true],
@@ -2247,6 +2255,7 @@ return [
     ], [
         'key'  => 'sales.payment_methods.mandiri_transfer',
         'name' => 'Transfer Mandiri',
+        'info' => 'Transfer bank Mandiri — upload bukti',
         'sort' => 21,
         'fields' => [
             ['name' => 'active', 'title' => 'Status', 'type' => 'boolean', 'channel_based' => true],
