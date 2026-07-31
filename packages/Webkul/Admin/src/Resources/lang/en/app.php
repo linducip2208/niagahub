@@ -5041,6 +5041,11 @@ return [
                     'midtrans-client-key'    => 'Client Key',
                     'midtrans-server-key'    => 'Server Key',
                     'midtrans-channels'      => 'Enabled Channels',
+
+                    'xendit'           => ['page-title' => 'Xendit', 'title-info' => 'Configure Xendit payment gateway with 20+ Indonesian payment methods.'],
+                    'doku'             => ['page-title' => 'DOKU', 'title-info' => 'Configure DOKU — one of the oldest Indonesian payment gateways.'],
+                    'tripay'           => ['page-title' => 'Tripay', 'title-info' => 'Configure Tripay payment gateway with low fees.'],
+                    'ipaymu'           => ['page-title' => 'iPaymu', 'title-info' => 'Configure iPaymu — sharia-compliant payment gateway with QRIS and VA.'],
                     'test-client-id' => 'Test Mode Client ID',
                     'test-client-secret' => 'Test Mode Client Secret',
                     'test-mode-info' => 'For test/sandbox mode only.',
