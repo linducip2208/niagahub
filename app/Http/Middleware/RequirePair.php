@@ -43,6 +43,7 @@ class RequirePair
 
         // Health check / debug
         if ($path === '/up') return true;
+        if ($path === '/docs') return true;
         if (str_starts_with($path, '/_debugbar')) return true;
 
         // Localhost dev bypass
