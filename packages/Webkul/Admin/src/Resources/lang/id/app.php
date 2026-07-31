@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 return [
     'users' => [
@@ -6,7 +6,7 @@ return [
             'email' => 'Alamat Email',
             'forget-password-link' => 'Lupa Kata Sandi?',
             'password' => 'Kata Sandi',
-            'powered-by-description' => 'Dibuat oleh :bagisto, proyek open-source dari :webkul.',
+            'powered-by-description' => ':bagisto — Solusi E-Commerce oleh Pandusolusi.com',
             'submit-btn' => 'Masuk',
             'title' => 'Masuk',
         ],
@@ -16,7 +16,7 @@ return [
                 'email' => 'Email Terdaftar',
                 'email-not-exist' => 'Email Tidak Ditemukan',
                 'page-title' => 'Lupa Kata Sandi',
-                'powered-by-description' => 'Dibuat oleh :bagisto, proyek open-source dari :webkul.',
+                'powered-by-description' => ':bagisto — Solusi E-Commerce oleh Pandusolusi.com',
                 'reset-link-sent' => 'Tautan Reset Kata Sandi telah dikirim',
                 'sign-in-link' => 'Kembali ke Halaman Masuk?',
                 'submit-btn' => 'Atur Ulang',
@@ -29,7 +29,7 @@ return [
             'confirm-password' => 'Konfirmasi Kata Sandi',
             'email' => 'Email Terdaftar',
             'password' => 'Kata Sandi',
-            'powered-by-description' => 'Dibuat oleh :bagisto, proyek open-source dari :webkul.',
+            'powered-by-description' => ':bagisto — Solusi E-Commerce oleh Pandusolusi.com',
             'submit-btn' => 'Atur Ulang Kata Sandi',
             'title' => 'Atur Ulang Kata Sandi',
         ],
@@ -5675,7 +5675,7 @@ return [
     ],
 
     'footer' => [
-        'copy-right' => 'Didukung oleh <a href="https://bagisto.com/" target="_blank">Bagisto</a>, proyek komunitas yang dikembangkan oleh <a href="https://webkul.com/" target="_blank">Webkul</a>',
+        'copy-right' => '<a href="https://pandusolusi.com" target="_blank">Pandusolusi.com</a> — Tersedia di <a href="https://whitelabel.co.id" target="_blank">Whitelabel.co.id</a>',
     ],
 
     'emails' => [

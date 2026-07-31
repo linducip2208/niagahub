@@ -29,7 +29,7 @@
     >
     <meta 
         name="generator" 
-        content="Bagisto"
+        content="{{ config('app.name') }}"
     >
 
     @stack('meta')

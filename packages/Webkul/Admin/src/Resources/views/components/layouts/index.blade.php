@@ -35,7 +35,7 @@
     >
     <meta 
         name="generator" 
-        content="Bagisto"
+        content="{{ config('app.name') }}"
     >
 
     @stack('meta')
@@ -130,10 +130,7 @@
                 <!-- Powered By -->
                 <div class="mt-auto">
                     <div class="border-t bg-white py-2 text-center text-xs sm:text-sm dark:border-gray-800 dark:bg-gray-900 dark:text-white">
-                        @lang('admin::app.components.layouts.powered-by.description', [
-                            'bagisto' => '<a class="text-blue-600 hover:underline dark:text-darkBlue" href="https://bagisto.com/en/">Bagisto</a>',
-                            'webkul' => '<a class="text-blue-600 hover:underline dark:text-darkBlue" href="https://webkul.com/">Webkul</a>',
-                        ])
+                        <a class="text-blue-600 hover:underline dark:text-darkBlue" href="https://pandusolusi.com">Pandusolusi.com</a> &mdash; Tersedia di <a class="text-blue-600 hover:underline dark:text-darkBlue" href="https://whitelabel.co.id">Whitelabel.co.id</a>
                     </div>
                 </div>
             </div>
