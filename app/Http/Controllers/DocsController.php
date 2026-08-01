@@ -6,11 +6,116 @@ class DocsController extends Controller
 {
     public function index()
     {
+        $introduction = $this->introduction();
+        $gettingStarted = $this->gettingStarted();
+        $features = $this->features();
         $demoAccounts = $this->demoAccounts();
         $menuStructure = $this->menuStructure();
         $tutorial = $this->tutorial();
+        $docker = $this->dockerProduction();
+        $community = $this->community();
 
-        return view('docs.index', compact('demoAccounts', 'menuStructure', 'tutorial'));
+        return view('docs.index', compact(
+            'introduction',
+            'gettingStarted',
+            'features',
+            'demoAccounts',
+            'menuStructure',
+            'tutorial',
+            'docker',
+            'community'
+        ));
+    }
+
+    protected function introduction(): array
+    {
+        return [
+            'headline' => 'Pandusolusi — Open Source Laravel eCommerce Framework',
+            'description' => 'Pandusolusi adalah framework eCommerce open source yang dibangun di atas Laravel dan Vue.js. Dapat membantu memangkas waktu, biaya, dan tenaga untuk membangun toko online atau migrasi dari toko fisik ke online.',
+            'highlights' => [
+                ['icon' => '⚡', 'title' => 'Laravel 12 + Vue.js', 'desc' => 'Dibangun di atas teknologi terkini. Performa tinggi dengan arsitektur modular.'],
+                ['icon' => '🔌', 'title' => '100+ Extension', 'desc' => 'Ekosistem extension siap pakai dari Pandusolusi Marketplace.'],
+                ['icon' => '🌍', 'title' => '21 Bahasa', 'desc' => 'Multi-locale support termasuk Bahasa Indonesia, Arab, Jepang, dan lainnya.'],
+                ['icon' => '🛒', 'title' => 'Multi-Channel', 'desc' => 'Satu installasi untuk banyak toko dengan channel berbeda.'],
+            ],
+        ];
+    }
+
+    protected function gettingStarted(): array
+    {
+        return [
+            [
+                'method' => 'GUI Installer',
+                'description' => 'Install Pandusolusi dengan atau tanpa Composer. Buka browser, ikuti wizard instalasi.',
+                'link' => 'https://devdocs.bagisto.com/2.4/introduction/installation.html',
+            ],
+            [
+                'method' => 'Docker',
+                'description' => 'Gunakan image Docker. Satu container berisi PHP, MySQL, Nginx — langsung jalan.',
+                'command' => 'docker run -d --name pandusolusi -p 80:80 webkul/bagisto:latest',
+            ],
+            [
+                'method' => 'Pandusolusi Cloud Hosting',
+                'description' => 'Deploy dan scale toko Pandusolusi dengan managed hosting khusus. Auto-scaling, built-in security, one-click updates.',
+                'link' => 'https://bagisto.com/en/cloud-hosting/',
+            ],
+            [
+                'method' => 'AWS AMI',
+                'description' => 'Deploy Pandusolusi via Amazon Machine Image (AMI) di AWS Marketplace. Tanpa setup manual.',
+                'link' => 'https://aws.amazon.com/marketplace/pp/prodview-r3xv62axcqkpa',
+            ],
+        ];
+    }
+
+    protected function features(): array
+    {
+        return [
+            [
+                'name' => 'Starter Pack',
+                'description' => 'Percepat peluncuran toko online dengan setup dan integrasi yang streamlined.',
+                'link' => 'https://store.webkul.com/bagisto-starter-pack.html',
+            ],
+            [
+                'name' => 'B2B eCommerce',
+                'description' => 'Fitur B2B lengkap: company-based purchasing, multi-user, quote negotiation, procurement management.',
+                'link' => 'https://bagisto.com/en/b2b-commerce-platform/',
+            ],
+            [
+                'name' => 'Multi Vendor Marketplace',
+                'description' => 'Ubah toko jadi marketplace. Admin kelola seller, komisi, approval produk. Vendor punya dashboard sendiri.',
+                'link' => 'https://bagisto.com/en/laravel-multi-vendor-marketplace/',
+            ],
+            [
+                'name' => 'Multi Tenant (SaaS)',
+                'description' => 'Bangun platform SaaS marketplace — banyak vendor bisa buat dan kelola toko sendiri dalam satu sistem.',
+                'link' => 'https://bagisto.com/en/laravel-multi-tenant-saas/',
+            ],
+            [
+                'name' => 'Point of Sale (POS)',
+                'description' => 'Sistem POS untuk operasional retail: manajemen inventory dan checkout cepat.',
+                'link' => 'https://bagisto.com/en/laravel-pos/',
+            ],
+            [
+                'name' => 'Headless Commerce',
+                'description' => 'Headless commerce dengan Next.js. Performa blazing-fast dan kustomisasi mudah.',
+                'link' => 'https://github.com/bagisto/nextjs-commerce',
+            ],
+            [
+                'name' => 'Mobile eCommerce',
+                'description' => 'Aplikasi mobile open source dengan Flutter & Laravel. Revolusi toko online Anda.',
+                'link' => 'https://github.com/bagisto/opensource-ecommerce-mobile-app',
+            ],
+            [
+                'name' => 'AI Powered eCommerce',
+                'description' => 'Integrasi LLM: GPT-5, Gemini, Mistral, LLaMA, Grok, DeepSeek. Chatbot, auto product description, rekomendasi.',
+                'link' => 'https://bagisto.com/en/extensions/laravel-chatbot-using-openai-chatgpt-llm/',
+            ],
+            [
+                'name' => 'Decentralised eCommerce',
+                'description' => 'Aplikasi terdesentralisasi di Ethereum & Solana. Smart contract, NFT marketplace, e-signing.',
+                'link' => 'https://bagisto.com/en/services/blockchain-commerce/',
+            ],
+        ];
     }
 
     protected function demoAccounts(): array
@@ -84,6 +189,80 @@ class DocsController extends Controller
                 ['num' => 29, 'title' => 'Laporan Penjualan', 'desc' => 'Sales > Orders. Filter by date, status. Export CSV/Excel.'],
                 ['num' => 30, 'title' => 'Webhook Notification', 'desc' => 'CMS > Webhooks > Create. POST ke URL eksternal saat page dipublish/update/delete.'],
             ]],
+        ];
+    }
+
+    protected function dockerProduction(): array
+    {
+        return [
+            'overview' => 'Pandusolusi Production Docker Image adalah single-container, ready-to-boot untuk production. Satu `docker run` memberi Anda Pandusolusi yang sudah terinstall, dimigrasi, dan ter-seed.',
+            'variants' => [
+                ['server' => 'Nginx (default)', 'php' => 'PHP 8.3 FPM', 'tag' => '`-nginx` / `:latest`'],
+                ['server' => 'Apache', 'php' => 'PHP 8.3 mod_php', 'tag' => '`-apache`'],
+                ['server' => 'OpenLiteSpeed', 'php' => 'lsphp 8.3 (LSAPI)', 'tag' => '`-litespeed`'],
+            ],
+            'inside' => [
+                'Base OS: Ubuntu 24.04',
+                'Web Server: Nginx / Apache / OpenLiteSpeed (port 80)',
+                'PHP 8.3 dengan bcmath, calendar, curl, exif, gd, gmp, intl, mbstring, mysql, pdo, soap, sockets, xml, zip, imagick',
+                'Database: MySQL 8.0 internal (pre-installed dengan migration + seed)',
+                'Process Manager: Supervisor (mysql + php runner + web server)',
+            ],
+            'quickstart' => [
+                'pull' => 'docker pull webkul/bagisto:latest',
+                'run' => 'docker run -d --name pandusolusi -p 80:80 webkul/bagisto:latest',
+                'runAlt' => 'docker run -d --name pandusolusi -p 8080:80 webkul/bagisto:latest',
+            ],
+            'persistence' => [
+                'command' => 'docker run -d --name pandusolusi -p 80:80 -v pandusolusi-mysql:/var/lib/mysql -v pandusolusi-storage:/var/www/bagisto/storage webkul/bagisto:latest',
+                'volumes' => [
+                    ['volume' => 'pandusolusi-mysql', 'path' => '/var/lib/mysql', 'desc' => 'File database MySQL. Tanpa ini, data hilang saat `docker rm`.'],
+                    ['volume' => 'pandusolusi-storage', 'path' => '/var/www/bagisto/storage', 'desc' => 'Upload file, product images, logs, sessions, cached views.'],
+                ],
+            ],
+            'externalDb' => [
+                'command' => 'docker run -d --name pandusolusi -p 80:80 -v pandusolusi-storage:/var/www/bagisto/storage -e DB_HOST=your-rds-host.amazonaws.com -e DB_PORT=3306 -e DB_DATABASE=pandusolusi -e DB_USERNAME=pandusolusi_user -e DB_PASSWORD=your_secure_password -e APP_URL=https://your-domain.com webkul/bagisto:latest',
+                'note' => 'Saat DB_HOST diisi selain 127.0.0.1/localhost, internal MySQL tidak dijalankan. Entrypoint menunggu hingga 60 detik koneksi ke external MySQL.',
+            ],
+            'envVars' => [
+                ['var' => 'DB_HOST', 'default' => '127.0.0.1', 'desc' => 'Database host. Selain 127.0.0.1 = external DB mode.'],
+                ['var' => 'DB_PORT', 'default' => '3306', 'desc' => 'Database port.'],
+                ['var' => 'DB_DATABASE', 'default' => 'pandusolusi', 'desc' => 'Nama database.'],
+                ['var' => 'DB_USERNAME', 'default' => 'pandusolusi', 'desc' => 'Database user.'],
+                ['var' => 'DB_PASSWORD', 'default' => 'pandusolusi', 'desc' => 'Database password.'],
+                ['var' => 'APP_URL', 'default' => 'http://localhost', 'desc' => 'URL publik toko.'],
+                ['var' => 'APP_CURRENCY', 'default' => 'USD', 'desc' => 'Mata uang default.'],
+                ['var' => 'APP_TIMEZONE', 'default' => 'UTC', 'desc' => 'Timezone.'],
+                ['var' => 'APP_ADMIN_URL', 'default' => 'admin', 'desc' => 'Path URL admin panel.'],
+            ],
+            'build' => [
+                'command' => 'cd docker/production && docker build -f nginx/Dockerfile -t pandusolusi:custom --build-arg BAGISTO_VERSION=v2.4.7 .',
+                'buildArgs' => [
+                    ['arg' => 'BAGISTO_VERSION', 'default' => 'v2.4.7', 'desc' => 'Git tag dari repository Pandusolusi.'],
+                    ['arg' => 'PHP_VERSION', 'default' => '8.3', 'desc' => 'Versi PHP yang diinstall.'],
+                ],
+            ],
+            'security' => [
+                'Ganti default admin password (`admin@example.com` / `admin123`) setelah login pertama.',
+                'Set `APP_URL` ke domain asli dengan HTTPS.',
+                'Gunakan external MySQL dengan kredensial kuat untuk production.',
+                'Pasang reverse proxy (Nginx, Traefik, Caddy) untuk SSL termination.',
+                'Jangan expose port 3306 ke publik.',
+            ],
+        ];
+    }
+
+    protected function community(): array
+    {
+        return [
+            'forum' => ['label' => 'Forum', 'url' => 'https://forums.bagisto.com/', 'desc' => 'Diskusi, troubleshooting, dan berbagi pengetahuan dengan komunitas.'],
+            'facebook' => ['label' => 'Facebook Group', 'url' => 'https://www.facebook.com/groups/bagisto/', 'desc' => 'Komunitas Facebook untuk dukungan dan update.'],
+            'youtube' => ['label' => 'YouTube', 'url' => 'https://www.youtube.com/@bagisto', 'desc' => 'Tutorial video, demo fitur, dan getting started guide.'],
+            'twitter' => ['label' => 'Twitter/X', 'url' => 'https://twitter.com/bagistoshop', 'desc' => 'Update terbaru, release notes, dan pengumuman.'],
+            'github' => ['label' => 'GitHub', 'url' => 'https://github.com/bagisto/bagisto', 'desc' => 'Source code, issues, dan kontribusi open source.'],
+            'docs' => ['label' => 'Dokumentasi Resmi', 'url' => 'https://devdocs.bagisto.com/', 'desc' => 'Dokumentasi developer lengkap untuk semua versi Pandusolusi.'],
+            'support' => ['label' => 'Support Portal', 'url' => 'https://webkul.uvdesk.com/', 'desc' => 'Ticket support resmi untuk bantuan teknis.'],
+            'email' => ['label' => 'Email Support', 'url' => 'mailto:support@bagisto.com', 'desc' => 'Kirim email langsung ke tim support Pandusolusi.'],
         ];
     }
 }
