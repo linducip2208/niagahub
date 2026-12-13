@@ -1,6 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    content: ["./src/Resources/**/*.blade.php", "./src/Resources/**/*.js"],
+    content: [
+        "./src/Resources/**/*.blade.php",
+        "./src/Resources/**/*.js",
+        "./node_modules/flowbite/**/*.js",
+    ],
 
     theme: {
         container: {
@@ -43,7 +47,7 @@ module.exports = {
         }
     },
 
-    plugins: [],
+    plugins: [require('flowbite/plugin')],
 
     safelist: [
         {

@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 return [
     'users' => [
@@ -4903,6 +4903,71 @@ return [
                             'title' => 'タイプ',
                         ],
                     ],
+
+                    'jne' => [
+                        'page-title' => 'JNE',
+                        'title-info' => 'Configure JNE (Jalur Nugraha Ekakurir) shipping for Indonesian deliveries.',
+                        'title' => 'Title',
+                        'description' => 'Description',
+                        'reg-rate' => 'REG Rate (2-3 hari)',
+                        'yes-rate' => 'YES Rate (1 hari)',
+                        'oke-rate' => 'OKE Rate (3-7 hari)',
+                        'status' => 'Status',
+                    ],
+
+                    'jnt' => [
+                        'page-title' => 'J&T Express',
+                        'title-info' => 'Configure J&T Express shipping for Indonesian deliveries.',
+                        'title' => 'Title',
+                        'description' => 'Description',
+                        'reg-rate' => 'Regular Rate (2-3 hari)',
+                        'eco-rate' => 'ECO Rate (3-5 hari)',
+                        'status' => 'Status',
+                    ],
+
+                    'sicepat' => [
+                        'page-title' => 'SiCepat',
+                        'title-info' => 'Configure SiCepat Express shipping for Indonesian deliveries.',
+                        'title' => 'Title',
+                        'description' => 'Description',
+                        'reg-rate' => 'REG Rate (1-2 hari)',
+                        'best-rate' => 'BEST Rate (1 hari)',
+                        'status' => 'Status',
+                    ],
+
+                    'anteraja' => [
+                        'page-title' => 'AnterAja',
+                        'title-info' => 'Configure AnterAja shipping for Indonesian deliveries.',
+                        'title' => 'Title',
+                        'description' => 'Description',
+                        'reg-rate' => 'Regular Rate (2-3 hari)',
+                        'nd-rate' => 'Next Day Rate (1 hari)',
+                        'status' => 'Status',
+                    ],
+
+                    'biteship' => [
+                        'page-title' => 'Biteship',
+                        'title-info' => 'Multi-courier real-time rates via Biteship API (JNE, J&T, SiCepat, AnterAja, GoSend, GrabExpress)',
+                        'title' => 'Title',
+                        'description' => 'Description',
+                        'api-key' => 'API Key',
+                        'origin-area-id' => 'Origin Area ID',
+                        'couriers' => 'Couriers (e.g. jne,sicepat,jnt)',
+                        'fallback-rate' => 'Fallback Rate (if API fails)',
+                        'status' => 'Status',
+                    ],
+
+                    'kiriminaja' => [
+                        'page-title' => 'KiriminAja',
+                        'title-info' => 'Multi-courier real-time rates via KiriminAja API (JNE, J&T, SiCepat, AnterAja, POS)',
+                        'title' => 'Title',
+                        'description' => 'Description',
+                        'api-key' => 'API Key',
+                        'origin-address' => 'Origin Address',
+                        'couriers' => 'Couriers (e.g. jne,jnt,sicepat)',
+                        'fallback-rate' => 'Fallback Rate (if API fails)',
+                        'status' => 'Status',
+                    ],
                 ],
 
                 'payment-methods' => [
@@ -4968,6 +5033,19 @@ return [
                     'status' => 'ステータス',
                     'stripe' => 'Stripe',
                     'stripe-info' => '安全なオンライン取引のためのStripe決済ゲートウェイ設定を構成します',
+
+                    /* Midtrans */
+                    'midtrans' => 'Midtrans',
+                    'midtrans-info' => 'Configure Midtrans payment gateway for Indonesian payment methods',
+                    'midtrans-merchant-id' => 'Merchant ID',
+                    'midtrans-client-key' => 'Client Key',
+                    'midtrans-server-key' => 'Server Key',
+                    'midtrans-channels' => 'Enabled Channels',
+
+                    'xendit' => ['page-title' => 'Xendit', 'title-info' => 'Configure Xendit payment gateway with 20+ Indonesian payment methods.'],
+                    'doku' => ['page-title' => 'DOKU', 'title-info' => 'Configure DOKU — one of the oldest Indonesian payment gateways.'],
+                    'tripay' => ['page-title' => 'Tripay', 'title-info' => 'Configure Tripay payment gateway with low fees.'],
+                    'ipaymu' => ['page-title' => 'iPaymu', 'title-info' => 'Configure iPaymu — sharia-compliant payment gateway with QRIS and VA.'],
                     'test-client-id' => 'テストモードクライアントID',
                     'test-client-secret' => 'テストモードクライアントシークレット',
                     'test-mode-info' => 'テスト/サンドボックスモードのみ。',

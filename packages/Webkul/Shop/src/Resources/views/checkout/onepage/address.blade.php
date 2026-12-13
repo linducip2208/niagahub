@@ -5,9 +5,18 @@
     <!-- Accordion Header Component Slot -->
     <x-slot:header class="!p-0 max-md:!mb-0 max-md:rounded-t-md max-md:!p-3 max-md:text-sm max-md:font-medium max-sm:!p-2">
         <div class="flex items-center justify-between">
-            <h2 class="text-2xl font-medium max-md:text-base">
-                @lang('shop::app.checkout.onepage.address.title')
-            </h2>
+            <div class="flex items-center gap-x-3 max-md:gap-x-2.5">
+                <span
+                    class="grid h-9 w-9 shrink-0 place-content-center rounded-full bg-zinc-100 text-navyBlue max-md:h-8 max-md:w-8 max-md:bg-white"
+                    aria-hidden="true"
+                >
+                    <span class="icon-location text-xl max-md:text-lg"></span>
+                </span>
+
+                <h2 class="text-2xl font-medium max-md:text-base">
+                    @lang('shop::app.checkout.onepage.address.title')
+                </h2>
+            </div>
         </div>
     </x-slot>
 

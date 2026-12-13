@@ -4,9 +4,9 @@
 </h1>
 
 <!-- Cart Items -->
-<div class="mt-10 grid border-b border-zinc-200 max-md:mt-3 max-sm:mt-0">
+<div class="mt-6 grid gap-y-5 border-b border-zinc-200 pb-6 max-md:mt-3 max-sm:mt-0 max-sm:gap-y-3 max-sm:pb-4">
     <div
-        class="flex gap-x-4 pb-5 max-md:gap-x-3 max-md:pb-4"
+        class="flex gap-x-4 max-md:gap-x-3"
         v-for="item in cart.items"
     >
         {!! view_render_event('bagisto.shop.checkout.onepage.summary.item_image.before') !!}
@@ -54,7 +54,7 @@
 </div>
 
 <!-- Cart Totals -->
-<div class="mb-8 mt-6 grid gap-4 max-md:mb-0 max-sm:mt-4 max-sm:gap-2.5">
+<div class="mt-6 grid gap-4 max-md:mt-4 max-sm:gap-2.5">
     <!-- Sub Total -->
     {!! view_render_event('bagisto.shop.checkout.onepage.summary.sub_total.before') !!}
 
@@ -337,12 +337,12 @@
     <!-- Cart Grand Total -->
     {!! view_render_event('bagisto.shop.checkout.onepage.summary.grand_total.before') !!}
 
-    <div class="flex justify-between text-right">
+    <div class="-mx-6 -mb-6 flex justify-between rounded-b-xl bg-zinc-50 px-6 py-4 text-right max-md:mx-0 max-md:mb-0 max-md:rounded-none max-md:bg-transparent max-md:px-0 max-md:py-0">
         <p class="text-lg font-semibold max-sm:text-sm">
             @lang('shop::app.checkout.onepage.summary.grand-total')
         </p>
 
-        <p class="text-lg font-semibold max-sm:text-sm">
+        <p class="text-lg font-semibold text-navyBlue max-sm:text-sm">
             @{{ cart.formatted_grand_total }}
         </p>
     </div>

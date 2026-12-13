@@ -16,7 +16,7 @@
 
         <!-- Total Sales Section -->
         <template v-else>
-            <div class="box-shadow rounded">
+            <div class="box-shadow dashboard-panel dashboard-panel-emerald rounded">
                 <div class="flex flex-wrap gap-4 border-b bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
                     <!-- Today's Sales -->
                     <div class="flex min-w-[200px] flex-1 gap-2.5">

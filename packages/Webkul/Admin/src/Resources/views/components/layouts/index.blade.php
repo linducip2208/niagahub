@@ -83,13 +83,14 @@
     {!! view_render_event('bagisto.admin.layout.head.after') !!}
 </head>
 
-<body class="h-full dark:bg-gray-950">
+<body class="layout-fixed sidebar-expand-lg h-full dark:bg-gray-950">
     {!! view_render_event('bagisto.admin.layout.body.before') !!}
 
     <!-- Built With Bagisto -->
     <div
         id="app"
-        class="h-full"
+        class="app-wrapper group/container h-full {{ request()->cookie('sidebar_collapsed') ?? 0 ? 'sidebar-collapsed' : 'sidebar-not-collapsed' }}"
+        ref="appLayout"
     >
         <!-- Flash Message Blade Component -->
         <x-admin::flash-group />
@@ -102,16 +103,10 @@
         <!-- Page Header Blade Component -->
         <x-admin::layouts.header />
 
-        <div
-            class="group/container {{ request()->cookie('sidebar_collapsed') ?? 0 ? 'sidebar-collapsed' : 'sidebar-not-collapsed' }} flex flex-col lg:flex-row gap-0 lg:gap-4"
-            ref="appLayout"
-        >
-            <!-- Page Sidebar Blade Component -->
-            <div class="lg:fixed lg:top-[62px] lg:left-0 rtl:lg:right-0 rtl:lg:left-auto lg:z-10 w-full lg:w-auto">
-                <x-admin::layouts.sidebar />
-            </div>
+        <!-- Page Sidebar Blade Component -->
+        <x-admin::layouts.sidebar />
 
-            <div class="flex min-h-[calc(100vh-62px)] max-w-full flex-1 flex-col bg-white transition-all duration-300 dark:bg-gray-950 pt-3 px-2 sm:px-4 lg:pt-3 lg:px-4 lg:ltr:pl-[286px] lg:group-[.sidebar-collapsed]/container:ltr:pl-[85px] lg:rtl:pr-[286px] lg:group-[.sidebar-collapsed]/container:rtl:pr-[85px]">
+        <main class="app-main flex min-h-[calc(100vh-62px)] max-w-full flex-1 flex-col bg-white transition-all duration-300 dark:bg-gray-950 pt-3 px-2 sm:px-4 lg:pt-3 lg:px-4 lg:ltr:pl-[286px] lg:group-[.sidebar-collapsed]/container:ltr:pl-[85px] lg:rtl:pr-[286px] lg:group-[.sidebar-collapsed]/container:rtl:pr-[85px]">
                 <!-- Added dynamic tabs for third level menus  -->
                 <div class="pb-4 lg:pb-6">
                     <!-- Todo @suraj-webkul need to optimize below statement. -->
@@ -127,14 +122,11 @@
                     </div>
                 </div>
 
-                <!-- Powered By -->
-                <div class="mt-auto">
-                    <div class="border-t bg-white py-2 text-center text-xs sm:text-sm dark:border-gray-800 dark:bg-gray-900 dark:text-white">
-                        <a class="text-blue-600 hover:underline dark:text-darkBlue" href="https://pandusolusi.com">Pandusolusi.com</a> &mdash; Tersedia di <a class="text-blue-600 hover:underline dark:text-darkBlue" href="https://whitelabel.co.id">Whitelabel.co.id</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        </main>
+
+        <footer class="app-footer border-t bg-white py-2 text-center text-xs sm:text-sm dark:border-gray-800 dark:bg-gray-900 dark:text-white">
+            <a class="text-blue-600 hover:underline dark:text-darkBlue" href="https://pandusolusi.com">Pandusolusi.com</a> &mdash; Tersedia di <a class="text-blue-600 hover:underline dark:text-darkBlue" href="https://whitelabel.co.id">Whitelabel.co.id</a>
+        </footer>
 
         {!! view_render_event('bagisto.admin.layout.content.after') !!}
     </div>

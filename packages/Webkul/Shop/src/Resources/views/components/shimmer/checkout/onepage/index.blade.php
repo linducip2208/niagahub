@@ -1,3 +1,8 @@
+<!-- Step Progress Indicator Shimmer -->
+<div class="mb-8 mt-6 flex items-center justify-center max-md:mb-5 max-md:mt-0">
+    <div class="shimmer h-8 w-[420px] rounded-full max-md:h-7 max-md:w-[260px]"></div>
+</div>
+
 <div class="grid grid-cols-[1fr_auto] gap-8 max-lg:grid-cols-[1fr] max-md:gap-5">
     <div class="max-sm:hidden">
         <!-- Billing Address Shimmer -->

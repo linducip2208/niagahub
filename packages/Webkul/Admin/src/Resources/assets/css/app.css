@@ -1,3 +1,7 @@
+/* AdminLTE 4 provides the Bootstrap-based admin component layer. */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "admin-lte/dist/css/adminlte.min.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -556,4 +560,180 @@
 
 .tox .tox-toolbar__group:last-child button[aria-disabled="true"] {
     @apply cursor-not-allowed opacity-50;
+}
+
+/* AdminLTE Bagisto Theme Bridge */
+.app-wrapper {
+    --lte-sidebar-width: 270px;
+    --lte-sidebar-collapsed-width: 70px;
+    background: #eef2ff;
+}
+
+.app-header {
+    min-height: 62px;
+    border-color: #e5e7eb !important;
+    box-shadow: 0 1px 3px rgb(15 23 42 / 6%);
+}
+
+.app-main {
+    background:
+        radial-gradient(circle at 100% 0, rgb(99 102 241 / 10%), transparent 28rem),
+        linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%) !important;
+}
+
+.app-main > div:first-child {
+    width: 100%;
+}
+
+.app-sidebar {
+    background: #ffffff !important;
+    color: #334155;
+    border-right: 1px solid #e2e8f0;
+}
+
+.app-sidebar .sidebar-brand {
+    border-color: #e2e8f0;
+    background: #f8fafc;
+}
+
+.app-sidebar .sidebar-wrapper {
+    background: #ffffff;
+}
+
+.app-sidebar .sidebar-menu .nav-link {
+    margin-bottom: 2px;
+    border-radius: 8px;
+    color: #475569;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.app-sidebar .sidebar-menu .nav-link:hover,
+.app-sidebar .sidebar-menu .nav-link:focus-visible {
+    color: #3730a3;
+    background: #eef2ff;
+    transform: translateX(2px);
+}
+
+.app-sidebar .sidebar-menu .nav-link.active,
+.app-sidebar .sidebar-menu > .nav-item.menu-open > .nav-link {
+    color: #fff;
+    background: linear-gradient(90deg, #4f46e5, #7c3aed);
+    box-shadow: 0 5px 14px rgb(79 70 229 / 24%);
+}
+
+.app-sidebar .sidebar-menu .nav-treeview {
+    margin: 2px 0 6px;
+    padding: 4px 0;
+    border-left: 1px solid rgb(148 163 184 / 25%);
+}
+
+.app-sidebar .sidebar-menu .nav-treeview .nav-link {
+    color: #64748b;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+.app-sidebar .sidebar-menu .nav-treeview .nav-link.active,
+.app-sidebar .sidebar-menu .nav-treeview .nav-link:hover {
+    color: #3730a3;
+    background: #e0e7ff;
+}
+
+.box-shadow {
+    border-color: #e5e7eb;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 18px rgb(15 23 42 / 7%);
+}
+
+/* Give Bagisto panels a consistent tinted surface instead of flat white cards. */
+.app-main .box-shadow {
+    border-left: 3px solid #6366f1;
+    background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%) !important;
+}
+
+.app-main .dashboard-panel-indigo {
+    border-left-color: #6366f1;
+    background: linear-gradient(145deg, #ffffff 0%, #e0e7ff 100%) !important;
+}
+
+.app-main .dashboard-panel-emerald {
+    border-left-color: #10b981;
+    background: linear-gradient(145deg, #ffffff 0%, #d1fae5 100%) !important;
+}
+
+.app-main .dashboard-panel-amber {
+    border-left-color: #f59e0b;
+    background: linear-gradient(145deg, #ffffff 0%, #fef3c7 100%) !important;
+}
+
+.app-main .dashboard-panel-rose {
+    border-left-color: #f43f5e;
+    background: linear-gradient(145deg, #ffffff 0%, #ffe4e6 100%) !important;
+}
+
+.app-main .dashboard-panel-violet {
+    border-left-color: #8b5cf6;
+    background: linear-gradient(145deg, #ffffff 0%, #ede9fe 100%) !important;
+}
+
+.app-main .box-shadow > .bg-white,
+.app-main .box-shadow > .dark\:bg-gray-900 {
+    background: transparent !important;
+}
+
+.app-main .box-shadow table thead,
+.app-main .box-shadow [role="rowgroup"]:first-child {
+    background: rgb(224 231 255 / 55%);
+}
+
+.app-main .box-shadow input,
+.app-main .box-shadow textarea,
+.app-main .box-shadow select {
+    background-color: #ffffff;
+}
+
+.primary-button {
+    border-color: #4f46e5 !important;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed) !important;
+    box-shadow: 0 5px 12px rgb(79 70 229 / 22%);
+    transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+
+.primary-button:hover,
+.primary-button:focus-visible {
+    box-shadow: 0 8px 18px rgb(79 70 229 / 30%);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 1023px) {
+    .app-sidebar {
+        width: 270px !important;
+    }
+
+    .app-main {
+        padding: 12px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-header {
+        min-height: 56px;
+        padding: 8px 12px !important;
+    }
+
+    .app-main {
+        padding: 8px !important;
+    }
+
+    .box-shadow {
+        border-radius: 10px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-sidebar .sidebar-menu .nav-link,
+    .primary-button {
+        transition-duration: .01ms !important;
+    }
 }

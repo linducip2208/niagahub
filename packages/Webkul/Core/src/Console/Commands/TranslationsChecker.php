@@ -188,6 +188,9 @@ class TranslationsChecker extends Command
      */
     protected function processLangFolder(string $name, string $langRoot, ?string $targetLocale): void
     {
+        // Normalize to forward slashes so relative-path logic works on Windows too.
+        $langRoot = str_replace('\\', '/', $langRoot);
+
         $enPath = $langRoot.'/'.self::BASE_LOCALE;
 
         if (! File::isDirectory($enPath)) {
@@ -933,6 +936,21 @@ class TranslationsChecker extends Command
 
                 $keyStack[$indentLevel] = $key;
 
+                $rest = trim(Str::after($line, '=>'));
+
+                // Inline array on a single line, e.g. 'key' => ['child' => 'value'],
+                if (preg_match('/^\[.*\]\s*,\s*$/', $rest)) {
+                    $parentKey = implode('.', array_slice($keyStack, 0, $indentLevel + 1));
+
+                    preg_match_all('/[\'"]([^\'"]+)[\'"]\s*=>\s*(?:\'[^\']*\'|"[^"]*")/', $rest, $inlineMatches);
+
+                    foreach ($inlineMatches[1] as $childKey) {
+                        $result["{$parentKey}.{$childKey}"] = $displayLine;
+                    }
+
+                    return;
+                }
+
                 // Check if this is a leaf node (has a value, not an array)
                 if (! preg_match('/=>\s*\[/', $line)) {
                     $fullKey = implode('.', array_slice($keyStack, 0, $indentLevel + 1));
@@ -980,7 +998,7 @@ class TranslationsChecker extends Command
 
         return collect(File::allFiles($dir))
             ->filter(fn ($file) => $file->getExtension() === 'php')
-            ->map(fn ($file) => $file->getPathname())
+            ->map(fn ($file) => str_replace('\\', '/', $file->getPathname()))
             ->sort()
             ->values();
     }

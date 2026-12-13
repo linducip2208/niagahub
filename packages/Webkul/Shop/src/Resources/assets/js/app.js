@@ -8,6 +8,10 @@ import.meta.glob(["../images/**", "../fonts/**"]);
  */
 import { createApp } from "vue/dist/vue.esm-bundler";
 
+// Flowbite registers the interactive storefront components (dropdowns, modals,
+// drawers, and tooltips) used by data-* attributes in Blade views.
+import "flowbite";
+
 /**
  * Main root application registry.
  */

@@ -18,7 +18,7 @@
         <template v-else>
             <!-- Stock Threshold Products Details -->
             <div
-                class="box-shadow rounded"
+                class="box-shadow dashboard-panel dashboard-panel-amber rounded"
                 v-if="report.statistics.length"
             >
                 <!-- Single Product -->
@@ -84,7 +84,7 @@
 
             <!-- Empty Product Design -->
             <div
-                class="box-shadow rounded"
+                class="box-shadow dashboard-panel dashboard-panel-rose rounded"
                 v-else
             >
                 <div class="grid justify-center justify-items-center gap-3.5 px-2.5 py-10">

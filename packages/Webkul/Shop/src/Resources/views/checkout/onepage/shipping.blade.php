@@ -28,9 +28,18 @@
                     <!-- Accordion Blade Component Header -->
                     <x-slot:header class="px-0 py-4 max-md:p-3 max-md:text-sm max-md:font-medium max-sm:p-2">
                         <div class="flex items-center justify-between">
-                            <h2 class="text-2xl font-medium max-md:text-base">
-                                @lang('shop::app.checkout.onepage.shipping.shipping-method')
-                            </h2>
+                            <div class="flex items-center gap-x-3 max-md:gap-x-2.5">
+                                <span
+                                    class="grid h-9 w-9 shrink-0 place-content-center rounded-full bg-zinc-100 text-navyBlue max-md:h-8 max-md:w-8 max-md:bg-white"
+                                    aria-hidden="true"
+                                >
+                                    <span class="icon-truck text-lg max-md:text-base"></span>
+                                </span>
+
+                                <h2 class="text-2xl font-medium max-md:text-base">
+                                    @lang('shop::app.checkout.onepage.shipping.shipping-method')
+                                </h2>
+                            </div>
                         </div>
                     </x-slot>
 
@@ -60,7 +69,7 @@
                                     </label>
 
                                     <label 
-                                        class="block cursor-pointer rounded-xl border border-zinc-200 p-5 max-sm:flex max-sm:gap-4 max-sm:rounded-lg max-sm:px-4 max-sm:py-2.5"
+                                        class="block cursor-pointer rounded-xl border border-zinc-200 p-5 transition-all duration-200 hover:border-navyBlue/40 hover:shadow-sm peer-checked:border-navyBlue peer-checked:bg-navyBlue/5 peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-navyBlue/30 max-sm:flex max-sm:gap-4 max-sm:rounded-lg max-sm:px-4 max-sm:py-2.5"
                                         :for="rate.method"
                                     >
                                         <span class="icon-flate-rate text-6xl text-navyBlue max-sm:text-5xl"></span>

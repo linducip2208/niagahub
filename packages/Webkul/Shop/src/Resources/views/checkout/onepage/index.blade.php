@@ -73,6 +73,50 @@
             </template>
 
             <template v-else>
+                <!-- Step Progress Indicator -->
+                <nav
+                    class="mb-8 mt-6 max-md:mb-5 max-md:mt-0"
+                    aria-label="@lang('shop::app.checkout.onepage.index.checkout')"
+                >
+                    <ol class="flex items-center justify-center">
+                        <template v-for="(step, index) in steps">
+                            <li class="flex items-center">
+                                <div class="flex items-center gap-x-2.5 max-sm:gap-x-2">
+                                    <span
+                                        class="grid h-8 w-8 shrink-0 place-content-center rounded-full border text-sm font-semibold transition-all duration-200 max-md:h-7 max-md:w-7"
+                                        :class="index < currentStepIndex
+                                            ? 'border-navyBlue bg-navyBlue text-white'
+                                            : (index == currentStepIndex
+                                                ? 'border-navyBlue bg-white text-navyBlue ring-4 ring-navyBlue/10'
+                                                : 'border-zinc-300 bg-white text-zinc-400'
+                                            )"
+                                    >
+                                        <span
+                                            class="icon-tick text-base"
+                                            v-if="index < currentStepIndex"
+                                        ></span>
+
+                                        <template v-else>@{{ index + 1 }}</template>
+                                    </span>
+
+                                    <span
+                                        class="text-base max-sm:hidden"
+                                        :class="index <= currentStepIndex ? 'font-semibold text-navyBlue' : 'text-zinc-500'"
+                                    >
+                                        @{{ step.title }}
+                                    </span>
+                                </div>
+
+                                <span
+                                    class="mx-4 h-px w-20 bg-zinc-200 max-md:mx-2 max-md:w-10"
+                                    v-if="index < steps.length - 1"
+                                    :class="{'!bg-navyBlue': index < currentStepIndex}"
+                                ></span>
+                            </li>
+                        </template>
+                    </ol>
+                </nav>
+
                 <div class="grid grid-cols-[1fr_auto] gap-8 max-lg:grid-cols-[1fr] max-md:gap-5">
                     <!-- Included Checkout Summary Blade File For Mobile view -->
                     <div class="hidden max-md:block">
@@ -101,12 +145,16 @@
 
                     <!-- Included Checkout Summary Blade File For Desktop view -->
                     <div class="sticky top-8 block h-max w-[442px] max-w-full max-lg:w-auto max-lg:max-w-[442px] ltr:pl-8 max-lg:ltr:pl-0 rtl:pr-8 max-lg:rtl:pr-0">
+                        <!-- Order Summary Card -->
                         <div class="block max-md:hidden">
-                            @include('shop::checkout.onepage.summary')
+                            <div class="rounded-xl border border-zinc-200 bg-white p-6 shadow-[0_4px_16px_rgba(6,12,59,0.04)]">
+                                @include('shop::checkout.onepage.summary')
+                            </div>
                         </div>
 
+                        <!-- Place Order -->
                         <div
-                            class="flex justify-end"
+                            class="mt-5 flex justify-end max-md:mb-4 max-md:mt-0"
                             v-if="canPlaceOrder"
                         >
                             <template v-if="(selectedPaymentMethod || cart.payment_method) == 'paypal_smart_button'">
@@ -121,7 +169,7 @@
                             <template v-else>
                                 <x-shop::button
                                     type="button"
-                                    class="primary-button w-max rounded-2xl bg-navyBlue px-11 py-3 max-md:mb-4 max-md:w-full max-md:max-w-full max-md:rounded-lg max-sm:py-1.5"
+                                    class="primary-button w-full max-w-full rounded-xl bg-navyBlue px-11 py-3.5 max-md:rounded-lg max-sm:py-2.5"
                                     :title="trans('shop::app.checkout.onepage.summary.place-order')"
                                     ::disabled="isPlacingOrder"
                                     ::loading="isPlacingOrder"
@@ -166,6 +214,42 @@
 
                 mounted() {
                     this.getCart();
+                },
+
+                computed: {
+                    steps() {
+                        let steps = [
+                            {
+                                id: 'address',
+
+                                title: "@lang('shop::app.checkout.onepage.address.title')",
+                            },
+                        ];
+
+                        if (this.cart?.have_stockable_items) {
+                            steps.push({
+                                id: 'shipping',
+
+                                title: "@lang('shop::app.checkout.onepage.shipping.shipping-method')",
+                            });
+                        }
+
+                        steps.push({
+                            id: 'payment',
+
+                            title: "@lang('shop::app.checkout.onepage.payment.payment-method')",
+                        });
+
+                        return steps;
+                    },
+
+                    currentStepIndex() {
+                        if (this.currentStep == 'review') {
+                            return this.steps.length;
+                        }
+
+                        return this.steps.findIndex(step => step.id == this.currentStep);
+                    },
                 },
 
                 methods: {

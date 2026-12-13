@@ -8,6 +8,10 @@ import.meta.glob(["../images/**", "../fonts/**"]);
  */
 import { createApp } from "vue/dist/vue.esm-bundler";
 
+// AdminLTE's interactive components use Bootstrap's bundled JavaScript.
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
+import "admin-lte/dist/js/adminlte.min.js";
+
 /**
  * Main root application registry.
  */
