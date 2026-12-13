@@ -1,0 +1,5 @@
+<svg width="140" height="36" viewBox="0 0 140 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="3" width="30" height="30" rx="7" fill="#0E7490"/>
+<path d="M9 11V25H13.5V17.8L20.5 25H25V11H20.5V18.2L13.5 11H9Z" fill="white"/>
+<text x="36" y="24.5" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="19" font-weight="800" fill="#0F172A" letter-spacing="-0.5">Niagahub</text>
+</svg>

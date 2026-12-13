@@ -9,11 +9,11 @@
     "src": "src/Resources/assets/fonts/bagisto-installer.woff"
   },
   "src/Resources/assets/images/installer/bagisto-logo.svg": {
-    "file": "assets/bagisto-logo-CXf-crI0.svg",
+    "file": "assets/bagisto-logo-DlgzcxQW.svg",
     "src": "src/Resources/assets/images/installer/bagisto-logo.svg"
   },
   "src/Resources/assets/images/installer/favicon.ico": {
-    "file": "assets/favicon--PZ4cBiP.ico",
+    "file": "assets/favicon-CdReYRc7.ico",
     "src": "src/Resources/assets/images/installer/favicon.ico"
   },
   "src/Resources/assets/images/installer/spinner.svg": {
@@ -21,7 +21,7 @@
     "src": "src/Resources/assets/images/installer/spinner.svg"
   },
   "src/Resources/assets/js/app.js": {
-    "file": "assets/app-DF6f1EZP.js",
+    "file": "assets/app-B0RfWxGQ.js",
     "name": "app",
     "src": "src/Resources/assets/js/app.js",
     "isEntry": true
